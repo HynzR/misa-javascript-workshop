@@ -71,5 +71,5 @@ const output = document.querySelector("#output");
 // Remove extra spaces. If the box is empty, show "Hi, stranger!".
 greetButton.addEventListener("click", () => {
     const name = nameInput.value.trim() || "stranger";
-    console.log(`Hi, ${name}!`);
+    output.textContent = `Hi, ${name}!`;
 });
