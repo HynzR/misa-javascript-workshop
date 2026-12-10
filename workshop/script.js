@@ -179,25 +179,25 @@ board.addEventListener("mousedown", (e) =>{
 });
 
 document.addEventListener("mouseup", () => {
-  hammer.classList.remove("swing");
+    hammer.classList.remove("swing");
 });
 
 board.addEventListener("mouseenter", () => {
-  hammer.classList.add("visible");
+    hammer.classList.add("visible");
 });
 
 board.addEventListener("mouseleave", () => {
-  hammer.classList.remove("visible");
+    hammer.classList.remove("visible");
 });
 
-board.addEventListener("mousemove", (event) => {
-  hammer.style.left = `${event.clientX}px`;
-  hammer.style.top = `${event.clientY}px`;
+board.addEventListener("mousemove", (e) => {
+    hammer.style.left = `${e.clientX}px`;
+    hammer.style.top = `${e.clientY}px`;
 });
 
-// A right-click mid-game shouldn't open the browser's menu.
-board.addEventListener("contextmenu", (event) => {
-  event.preventDefault();
+
+board.addEventListener("contextmenu", (e) =>{
+    e.preventDefault;
 });
 
 
