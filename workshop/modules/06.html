@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practice 06</title>
+    <link rel="stylesheet" href="../style.css" />
+    
+    <!-- React on press, not release -->
+        <!-- can link multiple css files -->
+    <link rel="stylesheet" href="06.css"/>
+    <style>
+        /* #pad { 
+            padding: 30px; 
+            text-align: center; 
+            background: #eef7f7;
+            border: 2px dashed #19aab1;
+            border-radius: 10px;
+            user-select: none;
+        } */
+
+        /* Hover in, Hover out */
+        #card {
+            padding: 24px;
+            text-align: center;
+            background: #d9f3f2;
+            border-radius: 10px;
+        }
+
+        /* Stop the browser's default action */
+        #zone {
+            padding: 24px;
+            text-align: center;
+            background: #fff3d6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="game">
+        <h1>Practice 06</h1>
+        
+        <!-- React on press, not release -->
+        <div id = "pad">Press here with different buttons</div>
+        
+        <!-- Where is  the mouse -->
+        <p id="spot">Move the mouse over this area.</p>
+
+        <!-- Practice: make a dot follow the mouse -->
+        <div id="dot"></div>
+        <p class="tip">Move your mouse over this area.</p>
+
+        <!-- Hover in, hover out -->
+        <div id="card">Hover over me</div>
+        <p id="note">The mouse is outside</p>
+
+        <!-- Stop the browser's default action -->
+        <div id ="zone">Right-click me</div>
+
+        <br>
+        
+        <!-- One listener for many  -->
+        <div id="snacks">
+            <button>Turon</button>
+            <button>Taho</button>
+            <button>Banana</button>
+        </div>
+
+        <br>
+
+        <!-- Practice: one listener for a whole palette -->
+        <div id="palette">
+            <button class="swatch" data-color="#19aab1">
+                <span>Teal</span>
+            </button >
+                
+            <button class="swatch" data-color="#ffd166">
+                <span>Sunny</span>
+            </button>
+
+            <button class="swatch" data-color="ef476f">
+                <span>Pink</span>
+            </button>
+
+            <button class="swatch" data-color="#073b4c">
+                <span>Navy</span>
+            </button>
+        </div>
+        <p id="preview">Pick a color</p>
+
+    </main>
+
+    <!-- can also reference from multiple js blocks / files -->
+    <script src="06.js">
+        // anything within a script tag with a source is ignored
+    </script>
+    <script>
+        // Hover in, hover out
+        const card = document.querySelector("#card");
+        const note = document.querySelector("#note");
+
+        card.addEventListener("mouseenter", () => {
+            note.textContent = "The mouse is on the card.";
+        });
+
+        card.addEventListener("mouseleave", () => {
+            note.textContent = "The mouse left the card.";
+        });
+
+        // Stop the browser's default action
+        const zone = document.querySelector("#zone");
+
+        // event can be named anything, it's a parameter
+        zone.addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            console.log("No menu here!")
+        });
+
+        // One listener for many elements
+        const snacks = document.querySelector("#snacks");
+
+        snacks.addEventListener("click", (event) => {
+           const button = event.target.closest("button");
+           if (button === null) {
+            return;
+           } 
+           console.log(`You picked ${button.textContent}`);
+        });
+
+        // Practice: one listener for a whole palette
+
+        const palette = document.querySelector("#palette");
+        const preview = document.querySelector("#preview");
+
+        // Add OONE click listener to palette
+        // Find the clicked swatch with that event
+        // Set preview's background to the swatch's data-color
+        // and preview's text to the swatch's text
+
+        palette.addEventListener("click", (e) => {
+            const swatch = e.target.closest(".swatch");
+            if (swatch === null) {
+                return;
+            }
+            preview.style.backgroundColor = swatch.dataset.color;
+            preview.textContent = swatch.textContent;
+        });
+    </script>
+
+</body>
+
+</html>

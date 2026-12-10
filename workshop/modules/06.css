@@ -1,0 +1,41 @@
+/* React on press, not release */
+
+#pad { 
+    padding: 30px; 
+    text-align: center; 
+    background: #eef7f7;
+    border: 2px dashed #19aab1;
+    border-radius: 10px;
+    user-select: none;
+}
+
+/* Where is the mouse? */
+
+body {
+    min-height: 150px;
+    /* Hides default cursor */
+    cursor: none;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Pracitce: make a dot follow the mouse */
+    /*
+    # is for ids unique to a single element in the page
+    . is for classes which can be reused on many elements 
+     */
+#dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background-color: #ff3e00;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events:none;
+    transition: transform 0.08s ease-out;
+    z-index: 9999;
+}
+
+/* // Hover in, hover out - check html file : other way to write but only in html file */
