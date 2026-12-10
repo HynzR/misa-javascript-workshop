@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practice 07</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+    
+    /* Practice: move a player with the arrow keys */
+        #stage {
+            /* Sets the position for the emoji */
+            position: relative;
+            padding: 24px;
+            text-align: center;
+            background: #d9f3f2;
+            border-radius: 10px;
+            /* hides overflows */
+            overflow: hidden; 
+        }
+
+        .tip {
+            text-align: left;
+            font-size: 12px;
+        }
+
+        #player {
+            /* reference the position within the stage */
+            position: absolute;
+            top: 0;
+            left: 0;
+            user-select: none;
+            pointer-events: none;
+            /* with animations */
+            transition: left 0.12s ease-out, top 0.12s ease-out;
+        }
+
+        /* Which element hears the key */
+        #note {
+            width: 100%;
+            max-width: 360px;
+            padding: 6px 8px;
+        }
+
+        /* Practice: add keyboard shortcuts to a search box */
+        #search {
+            width: 100%;
+            max-width: 360px;
+            padding: 6px 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="game">
+        <h1>Practice 07</h1>
+
+        <!-- Listen for keys -->
+        <p id="last"> Click here, then press any key.</p>
+
+        <!-- Held keys repeat -->
+        <p>Click here, then hold down any key for a second.</p>
+        <p id="counts">keydown: 0 · repeats: 0 · keyup: 0</p>
+
+        <!-- Modifier keys -->
+        <p>Click here, then press Ctrl + S (or Command + S on a Mac).</p>
+
+        <!-- Practice: move a player with the arrow keys -->
+        <div id="stage">
+            <div id="player">🙂</div>
+        </div>
+        <p class="tip">Click this preview first, then press the arrow keys.</p>
+
+        <!-- Which element hears the key -->
+        <input id="note" placeholder="Type here, then click outside and type again" />
+
+        <br><br>
+
+        <!-- Practice: add keyboard shortcuts to a search box -->
+        <input id = "search" placeholder="Search snacks (press / to jump here)"/>
+        <p id="feedback"></p>
+    </main>
+
+    <script>
+        // Listen for keys
+        const last = document.querySelector("#last");
+
+        document.addEventListener("keydown", (event) => {
+            last.textContent = `You pressed ${event.key}`;
+            console.log(event.key, event.code);
+        });
+
+        // Held keys repeat
+        const counts = document.querySelector("#counts");
+        let downs = 0;
+        let repeats = 0;
+        let ups = 0;
+
+        function show() {
+            counts.textContent = `keydown: ${downs} · repeats: ${repeats} · keyup: ${ups}`;
+        }
+
+        document.addEventListener("keydown", (event) => {
+            downs += 1;
+            if (event.repeat) {
+                repeats += 1;
+            }
+            show();
+        });
+
+        document.addEventListener("keyup", () => {
+            ups += 1;
+            show();
+        });
+
+        // Modifer keys
+
+        document.addEventListener("keydown", (event) => {
+            const saving = (event.crtlKey || event.metaKey) && event.key.toLowerCase() === "s";
+            if (saving) {
+                event.preventDefault();
+                console.log("Saved! (Pretend we saved something.)");
+            }
+        });
+
+        // Practice: move a player with the arrow keys
+        const player = document.querySelector("#player");
+        let x = 0;
+        let y = 0;
+
+        // Listen for keydown on document
+        // ArrowRight adds 20 to x, ArrowLeft subtracts 20
+        // ArrowDown adds 20 to y, ArrowUp subtracts 20
+        // Move the player with player.style.left and player.style.top
+        // Call event.preventDefault() for arrow keys only
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                x += 20;
+            } 
+            else if (event.key === "ArrowLeft") {
+                x -= 20;
+            }
+            else if (event.key === "ArrowDown") {
+                y += 20;
+            }
+            else if (event.key === "ArrowUp") {
+                y -= 20;
+            } else {
+                return;
+            }
+            event.preventDefault();
+            player.style.left = `${x}px`;
+            player.style.top = `${y}px`;
+        });
+
+        // Which element hears the key
+        const note = document.querySelector("#note");
+
+        document.addEventListener("keydown", (event) => {
+            if(event.target === note){
+                console.log(`Typed into the box: ${event.key}`);
+            } else {
+                console.log(`Shortcut key: ${event.key}`);
+            }
+        });
+
+        // Practice: add keyboard shortcuts to a search box
+        const search = document.querySelector("#search");
+        const feedback = document.querySelector("#feedback");
+        // 1. In the search box: Enter shows Searching for "QUERY"... in feedback
+        //    (or "Type something first." if the box is empty). Excape clears both.
+        // 2. Anywhere else on the apge: pressing / moves focus into the search box.
+        
+        search.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                const query = search.value.trim();
+                if (query === "") {
+                    feedback.textContent = "Type something first.";
+                } else {
+                    feedback.textContent = `Searching for "${query}"...`;
+                }
+            } else if (event.key === "Escape") {
+                search.value = "";
+                feedback.textContent = "";
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "/" && event.target !== search) {
+                event.preventDefault();
+                search.focus();
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
