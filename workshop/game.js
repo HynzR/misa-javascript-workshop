@@ -2,7 +2,7 @@ import { randomHole, showBot, hideBot} from "./board.js";
 import rankFor from "./rank.js";
 
 const POP_DELAYS = { slow: 1100, normal: 850, fast: 600 };
-const ROUND_SECONDS = 3;
+const ROUND_SECONDS = 30;
 
 export default class Game {
     constructor(holes, ui) {
@@ -90,7 +90,7 @@ export default class Game {
     }
 
     get accuracy() {
-        const attempts = this.score = this.misses;
+        const attempts = this.score + this.misses;
         if (attempts === 0) {
             return 0;
         }
