@@ -1,7 +1,7 @@
 import { randomHole, showBot, hideBot} from "./board.js";
 import rankFor from "./rank.js";
 
-const POP_DELAYS = { slow: 1100, normal: 850, fast: 600 };
+const POP_DELAYS = { slow: 900, normal: 650, fast: 400 };
 const ROUND_SECONDS = 30;
 
 export default class Game {
