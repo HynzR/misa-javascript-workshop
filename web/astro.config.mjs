@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { remarkPlayground } from './src/plugins/remark-playground.mjs';
 export default defineConfig({
+  site: 'https://github.io',
+  base: '/misa-javascript-workshop',
   markdown: { remarkPlugins: [remarkPlayground] },
   integrations: [starlight({
     title: 'JavaScript Workshop',
