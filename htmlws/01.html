@@ -1,0 +1,160 @@
+<!-- 1. What is HTML -->
+<!-- The page skeleton -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Page</title>
+</head>
+
+<body>
+    <!-- 2. Headings and paragraphs -->
+    <h1>Hello World!</h1>
+
+    <h2>My favorite snacks</h1>
+        <p>These are the snacks I buy after class.</p>
+
+        <h2>Sweet</h2>
+        <p>Taho is the best way to start the morning</p>
+
+        <h2>Savory</h2>
+        <p>Fishballs, as long as the sauce is spicy</p>
+
+        <!-- Make words stand out -->
+        <p>Save your file <strong>before</strong> you refresh.</p>
+        <p>The game is <em>really</em> fast on hard mode</p>
+
+        <!-- Lists -->
+        <h2>Top three snacks</h2>
+        <ol>
+            <li>Taho</li>
+            <li>Banana cue</li>
+            <li>Fishballs</li>
+        </ol>
+
+        <ul>
+            <li>Taho</li>
+            <li>Banana cue</li>
+            <li>Fishballs</li>
+        </ul>
+
+        <h2>Where to find them</h2>
+        <ul>
+            <li>The stall near the gate</li>
+            <li>The cart by the field
+                <ul>
+                    <li>Only open after 3 PM</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- Links -->
+        <p>Learn more on <a href="https://developer.mozilla.org">MDN</a></p>
+        <p><a href="https://github.com" target="_blank">Open GitHub in a new tab</a></p>
+        <!-- _blank to open in new tab -->
+
+        <!-- Linking a page -->
+        <a href="../workshop/index.html">Game</a>
+
+        <br><br>
+
+        <!-- 3. Images and attributes -->
+        <!-- Add an image -->
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot" width="120">
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot" width="60">
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot" width="240">
+
+        <p>This is MISAbot.</p>
+
+        <!-- 4. Page Structure -->
+        <!-- Blocks and inline elements -->
+        <p>A paragraph is a block</p>
+        <p>So is this one. It starts on a new line.</p>
+        <p>But <strong>strong</strong> and <a href="#">links</a> are inline. They stay in the line.</p>
+
+        <!-- Group with div and span -->
+        <div>
+            <h2>MISAbot</h2>
+            <p>Friendly robot. Loves <span>taho</span>.</p>
+        </div>
+        <div>
+            <h2>Bop the Bot</h2>
+            <p>A game about bopping MISAbot</p>
+        </div>
+
+        <!-- Give each part a meaning -->
+        <header>
+            <h1>My site</h1>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+            </nav>
+        </header>
+
+        <main>
+            <section>
+                <h2>About me</h2>
+                <p>I'm learning web development</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Thanks for visiting!</p>
+        </footer>
+
+        <!-- 5. Forms and buttons -->
+        <!-- Inputs and labels -->
+        <label for="name">Your name</label>
+        <input id ="name" type="text" placeholder="e.g. Alex">
+
+        <!-- Different kinds of input -->
+        <p>
+            <label for="email">Email</label>
+            <input id="email" type="email">
+        </p>
+        <p>
+            <label for="age">Age</label>
+            <input id="age" type="number" min="1">
+        </p>
+        <p>
+            <input id="news" type="checkbox">
+            <label for="news">Send me updates</label>
+        </p>
+        <p>
+            <label for="level">Level</label>
+            <select id="level">
+                <option>Easy</option>
+                <option>Normal</option>
+                <option>Hard</option>
+            </select>
+        </p>
+
+        <!-- Buttons  -->
+        <button type="button">Start game</button>
+
+        <!-- Put a form together -->
+         <form>
+            <p>
+                <label for="player">Player name</label>
+                <input id="player" type="text" required>
+            </p>
+            <button type="submit">Join</button>
+         </form>
+</body>
+
+    <script>
+        // IF JSX or HTML to React : HTML in JavaScript
+        function JoinForm() {
+            return (
+            <form className="join2">
+                <label htmlFor="player2">Player name</label>
+                <input id="player2" type="text" required/>
+                <button type ="submit">Join</button>
+            </form>
+            );
+        }
+    </script>
+
+</html>
