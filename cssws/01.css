@@ -408,3 +408,46 @@ Flexbox : items in one line, menu, toolbar, row of buttons
 Grid, items in rows and columns : gallery layout : page layout
 
 */
+
+/* 7. centering  */
+
+/* Center text */
+.title2 {
+    text-align: center;
+}
+
+/* Center a box across the page */
+.panel {
+    width: 200px;
+    margin: 0 auto;
+    /* auto no margin on all sides */
+    padding: 16px;
+    background-color: #e6f4f1;
+}
+
+/* Center anything, across down */
+
+.stage {
+    height: 140px;
+    margin-bottom: 12px;
+    border: 2px dashed gray;
+
+    margin-top: 1 rem;
+}
+
+.flex {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+    place-items: center;
+}
+
+.dot {
+    padding: 16px;
+    background-color: teal;
+    color: white;
+}
