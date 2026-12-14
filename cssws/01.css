@@ -70,6 +70,7 @@ so order of writing won't matter
     padding: 1rem 1rem 1rem 1rem;
 }
 
+/* 3. Colors and Text */
 /* Colors : different ways of implementing */
 .named {
     color: white;
@@ -129,3 +130,281 @@ so order of writing won't matter
     line-height:1.6;
     max-width: 30rem;
 }
+
+/* 4. The box model */
+/* Four layers */
+.box {
+    /* content, padding, border, margin */
+    width: 200px; 
+    padding: 20px;
+    border: 4px solid teal;
+    margin: 16px;
+    background-color: #e6f4f1;
+}
+
+.box2 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    /* The same idea, written short: */
+    margin: 10px; /* all four sides */ 
+    margin: 10px 20px; /* top and bottom, then left and right */
+    margin: 5px 10px 15px 20px; /* top, right, bottom, left */
+}
+
+.card3 {
+    margin: 8px 0;
+    padding: 12px 16px;
+    border: 3px solid teal; 
+}
+
+.dashed {
+    border-style: dashed;
+}
+
+.round {
+    border-radius: 12px;
+}
+
+.pill {
+    border-radius: 999px;
+}
+
+/* Width, height, and box-sizing */
+
+* {
+    box-sizing: border-box;
+}
+
+#bid {
+    color: black;
+}
+
+.tag {
+    padding: 8px;
+    margin: 20px;
+    background-color: #e6f4f1
+}
+
+.chip {
+    display: inline-block;
+}
+
+/* 5. Flexbox */
+/*  Turn it on */
+.row {
+    /* 
+    limits the spacing to be within 
+    the character  and padding of the 
+    children (the item) */
+    display: flex; 
+    gap: 12px;
+}
+
+.item {
+    padding: 20px;
+    background-color: teal;
+    color: white;
+}
+
+
+/* two directions */
+.row2 {
+    display: flex;
+    
+    /* justify-content: space-between; */
+    justify-content: space-around;
+    /* justify-content: flex-start; */
+    /* justify-content: flex-end; */
+    /* justify-content: center; */
+
+    /* align-items: center; */
+    /* align-items: flex-start; */
+    /* align-items: flex-end; */
+    align-items: stretch;
+
+
+    height: 160px;
+    border: 2px dashed gray;
+
+    /* spacing from previous */
+    margin-top: 1em;
+    /* rem can also be written as em */
+    /* but em is in respect to its parent font size */
+}
+
+.item2 {
+    padding: 20px;
+    background-color: teal;
+    color: white;
+}
+
+/* Rows or columns */
+.row3 {
+    /* 
+    limits the spacing to be within 
+    the character  and padding of the 
+    children (the item) */
+    display: flex; 
+    /* gap: 12px; */
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 1rem;
+}
+
+.item3 {
+    padding: 20px;
+    background-color: teal;
+    color: white;
+}
+
+/* Wrap onto new lines */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 260px;
+}
+
+.tags span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #e6f4f1;
+}
+
+/* Let it grow */
+.search {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 1rem;
+}
+
+.search input {
+    flex: 1; 
+    /* stretches to take the hole space remaining horizontally */
+}
+
+
+/* Put it together: a header */
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #0f2b2d;
+    color: white;
+}
+
+.top nav {
+    display: flex;
+    gap: 16px;
+}
+
+.top a {
+    color: #9ce9e9;
+}
+
+/* 6. Grid */
+/* Make a grid */
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 5fr 1fr 2fr;
+    gap: 12px;
+}
+
+.tile {
+    padding: 24px;
+    background-color: teal;
+    color: white;
+    text-align: center;
+}
+
+/* Fit any screen */
+.cards2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+
+    margin-top: 1rem;
+}
+
+.tile2 {
+    padding: 24px;
+    background-color: teal;
+    color: white;
+    text-align: center;
+}
+
+/* The fr unit */
+.cards3 {
+    display: grid;
+    /* grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); */
+    /* grid-template-columns: 2fr 1fr 1fr; */
+    /* first column is twice as wide */
+    /* grid-template-columns: 200px 1fr; */
+    /* a fixed column, then the rest */
+    grid-template-columns: repeat(3,2fr);
+    /* same as 2fr 2fr 2fr */
+    gap: 12px;
+
+    margin-top: 1rem;
+}
+
+.tile3 {
+    padding: 24px;
+    background-color: teal;
+    color: white;
+    text-align: center;
+}
+
+/* Span more than one cell */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    margin-top: 12px;
+}
+
+.tile4 {
+    padding: 24px;
+    background-color: teal;
+    color: white;
+    text-align: center;
+}
+
+.big {
+    grid-column: span 2;
+    grid-row: span 2;
+    background-color: darkslategray;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+/* Fit any screen 2 */
+.cards5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    /* minmax at least 120px wide for each col */
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+.tile5 {
+    padding: 24px;
+    background-color: teal;
+    color: white;
+    text-align: center;
+}
+
+/* Flex box vs Grid
+
+Flexbox : items in one line, menu, toolbar, row of buttons
+Grid, items in rows and columns : gallery layout : page layout
+
+*/
