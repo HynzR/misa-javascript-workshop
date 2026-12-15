@@ -451,3 +451,88 @@ Grid, items in rows and columns : gallery layout : page layout
     background-color: teal;
     color: white;
 }
+
+/* 8. Build a profile card */
+* {
+    box-sizing: border-box;
+}
+
+.part8 {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    color: #102a2c;
+    font-family: system-ui, 
+    -apple-system,
+    "Segoe UI", 
+    Roboto, sans-serif;
+    background: #f3fbfb;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+.card-desc {
+    color: #102a2c;
+}
+
+.pcard {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    max-width: 32rem;
+    padding: 1.25rem;
+    color: #102a2c;
+    background:white;
+    border: 2px solid #b9dcdc;
+    border-radius: 1rem;
+}
+
+.card-photo {
+    flex-shrink: 0;
+    width: 6rem;
+    height: 6rem;
+    padding: 0.5rem;
+    object-fit: contain;
+    background: #e3f6f6;
+    border-radius: 50%;
+}
+
+.pcard h2 {
+    margin: 0;
+    color: #087a80;
+    font-size: 1.4rem;
+}
+
+.card-role {
+    margin-bottom: 0.5rem;
+    color: #4a6668;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.card-tags li {
+    padding: 0.15rem 0.65rem;
+    color: #087a80;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #e3f6f6;
+    border-radius: 999px;
+}
+
+.card-link {
+    color: #087a80;
+    font-weight: 700;
+}
