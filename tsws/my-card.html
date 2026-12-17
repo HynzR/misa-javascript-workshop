@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!-- Build a profile card -->
+
+    <!-- Step 1: The content: plain due to Preflight - no formatting -->
+    <div>
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot">
+        <div>
+            <h2>MISAbot</h2>
+            <p>Friednly robot. Loves taho</p>
+        </div>
+        <div>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Tailwind</span>
+        </div>
+        <button>Say hi</button>
+    </div>
+
+    <!-- Step 2: the card -->
+    <div class="max-w-sm mx-auto p-6 border border-slate-200 rounded-xl shadow-md">
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot">
+        <div>
+            <h2>MISAbot</h2>
+            <p>Friednly robot. Loves taho</p>
+        </div>
+        <div>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Tailwind</span>
+        </div>
+        <button>Say hi</button>
+    </div>
+
+    <!-- box-shadow : shadow- -->
+    <div class="max-w-sm mx-auto p-6 border border-slate-200 rounded-xl shadow-lg">
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot">
+        <div>
+            <h2>MISAbot</h2>
+            <p>Friednly robot. Loves taho</p>
+        </div>
+        <div>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Tailwind</span>
+        </div>
+        <button>Say hi</button>
+    </div>
+
+    <!-- box-shadow : shadow- -->
+    <div class="max-w-sm mx-auto p-6 border border-slate-200 rounded-xl shadow-sm">
+        <img src="../workshop/assets/misabot.png" alt="MISAbot, a smiling robot">
+        <div>
+            <h2>MISAbot</h2>
+            <p>Friednly robot. Loves taho</p>
+        </div>
+        <div>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Tailwind</span>
+        </div>
+        <button>Say hi</button>
+    </div>
+
+    <!-- Step 3: The picture and the name -->
+    <div class="max-w-sm mx-auto p-6 border border-slate-200 rounded-xl shadow-md">
+
+        <div class="flex items-center gap-4">
+            <img class="w-16 h-16 rounded-full bg-teal-100" src="../workshop/assets/misabot.png"
+                alt="MISAbot, a smiling robot">
+            <div>
+                <h2>MISAbot</h2>
+                <p>Friednly robot. Loves taho</p>
+            </div>
+        </div>
+
+        <div>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Tailwind</span>
+        </div>
+        <button>Say hi</button>
+    </div>
+
+
+    <!-- Step 4: tags and a button -->
+    <div class="max-w-sm mx-auto p-6 
+        border border-slate-200 
+        rounded-xl shadow-md">
+        <div class="flex items-center gap-4">
+            <img 
+            class="w-16 h-16 rounded-full bg-teal-100" 
+            src="../workshop/assets/misabot.png"
+            alt="MISAbot, a smiling robot">
+            <div>
+                <h2 class="text-xl font-bold">MISAbot</h2>
+                <p class="text-slate-600">Friendly robot. Loves taho</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-4">
+            <span class="bg-teal-100 text-teal-900 text-sm rounded-full px-3 py-1">HTML</span>
+            <span class="bg-teal-100 text-teal-900 text-sm rounded-full px-3 py-1">CSS</span>
+            <span class="bg-teal-100 text-teal-900 text-sm rounded-full px-3 py-1">Tailwind</span>
+        </div>
+        <button class="w-full mt-6 bg-teal-600 
+        hover:bg-teal-800 focus:outline-2
+        focus:outline-offset-2 focus:outline-teal-600
+        text-white font-bold py-2 rounded-lg">Say hi</button>
+    </div>
+    
+    <!-- Step 5: fit small and large screens -->
+    <div class="max-w-sm mx-auto p-6 
+        border border-slate-200 
+        rounded-xl shadow-md">
+        <div class="flex items-center gap-4 flex-col 
+        text-center sm:flex-row sm:text-left">
+            <img 
+            class="w-16 h-16 rounded-full bg-teal-100" 
+            src="../workshop/assets/misabot.png"
+            alt="MISAbot, a smiling robot">
+            <div>
+                <h2 class="text-xl font-bold">MISAbot</h2>
+                <p class="text-slate-600">Friendly robot. Loves taho</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-4">
+            <span class="bg-teal-100 text-teal-900 text-sm rounded-full px-3 py-1">HTML</span>
+            <span class="bg-teal-100 text-teal-900 text-sm rounded-full px-3 py-1">CSS</span>
+            <span class="bg-teal-100 text-teal-900 text-sm rounded-full px-3 py-1">Tailwind</span>
+        </div>
+        <button class="w-full mt-6 bg-teal-600 
+        hover:bg-teal-800 focus:outline-2
+        focus:outline-offset-2 focus:outline-teal-600
+        text-white font-bold py-2 rounded-lg">Say hi</button>
+    </div>
+
+    <!-- Make it yours -->
+    <div class="max-w-sm mx-auto p-6 
+        border border-slate-200 
+        rounded-xl shadow-md">
+        <div class="flex items-center gap-4 flex-col 
+        text-center sm:flex-row sm:text-left">
+            <img 
+            class="w-16 h-16 rounded-full bg-teal-100" 
+            src="../workshop/assets/misabot.png"
+            alt="MISAbot, a smiling robot">
+            <div>
+                <h2 class="text-xl font-bold">Hynz Reotutar</h2>
+                <p class="text-slate-600">Shawarma is life.</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-4">
+            <span class="bg-green-100 text-teal-900 text-sm rounded-full px-3 py-1">HTML</span>
+            <span class="bg-green-100 text-teal-900 text-sm rounded-full px-3 py-1">CSS</span>
+            <span class="bg-green-100 text-teal-900 text-sm rounded-full px-3 py-1">Tailwind</span>
+        </div>
+        <button class="w-full mt-6 bg-teal-400 
+        hover:bg-green-800 focus:outline-2
+        focus:outline-offset-2 focus:outline-teal-600
+        text-white font-bold py-2 rounded-lg">Say hi</button>
+    </div>
+
+
+</body>
+
+</html>

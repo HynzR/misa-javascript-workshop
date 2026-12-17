@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+.join {
+    padding: 8px 16px;
+    border:none;
+    border-radius: 8px;
+    background-color:teal;
+    color: white;
+    font-weight:bold;
+}
+
+/* Hover,fcous, and active */
+.join:hover {
+    background-color: darkslategray;
+}
